@@ -271,6 +271,16 @@ node doctor.mjs --json
 
 This reports missing setup files and prerequisites without creating a profile or changing the tracker. If `onboardingNeeded` is true, open your AI CLI in the repository and complete onboarding before running career workflows. A `dataRootError` must be resolved before onboarding. See [docs/SETUP.md](docs/SETUP.md) for the full setup guide.
 
+### Inspect outbound privacy settings
+
+Check the existing outbound LLM privacy guard without making a model request:
+
+```bash
+npm run privacy:status -- --json
+```
+
+Review `state`, `configPresent`, `configuredCount`, and `autoDetect` to see whether the guard loaded and which checks are active. The diagnostic reports counts and categories without printing configured private values. See [docs/PRIVACY.md](docs/PRIVACY.md) for configuration and the guard's scope.
+
 ### Global install
 
 ```bash
