@@ -281,6 +281,8 @@ npm run privacy:status -- --json
 
 Review `state`, `configPresent`, `configuredCount`, and `autoDetect` to see whether the guard loaded and which checks are active. The diagnostic reports counts and categories without printing configured private values. See [docs/PRIVACY.md](docs/PRIVACY.md) for configuration and the guard's scope.
 
+Run the guard's focused regression checks with `npm run test:privacy`. These tests use fictional fixtures and mocked requests; they do not need real candidate data or API keys.
+
 ### Global install
 
 ```bash
