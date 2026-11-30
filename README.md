@@ -567,11 +567,13 @@ Selecting a data folder changes where files are read and written; it does not mo
 Ignored profile files and application documents stay on your machine when you push the code to GitHub. Preview a local backup, then copy the supported user-layer files to a folder you choose:
 
 ```bash
-node backup.mjs --dest ../career-ops-backup --dry-run
-node backup.mjs --dest ../career-ops-backup
+npm run backup -- --dest ../career-ops-backup --dry-run
+npm run backup -- --dest ../career-ops-backup
 ```
 
 Choose a destination outside both the checkout and your data root, and review the preview before copying. `.env` files and contact exports are excluded by default. See [docs/BACKUP_STRATEGIES.md](docs/BACKUP_STRATEGIES.md) for exclusions, cloud destinations, and restoring your data.
+
+Run `npm run backup -- --help` to see the supported options. Arguments after `--` are passed directly to the existing backup script; the destination is still chosen explicitly.
 
 ## Tech Stack
 
