@@ -283,6 +283,10 @@ Review `state`, `configPresent`, `configuredCount`, and `autoDetect` to see whet
 
 Run the guard's focused regression checks with `npm run test:privacy`. These tests use fictional fixtures and mocked requests; they do not need real candidate data or API keys.
 
+### Check command-line parsing
+
+Run `npm run test:cli` to check shared flag parsing and argument validation. This focused run skips the full suite; see [tests/README.md](tests/README.md) for the complete test commands.
+
 ### Global install
 
 ```bash
