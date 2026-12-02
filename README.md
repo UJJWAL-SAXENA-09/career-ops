@@ -283,6 +283,10 @@ Review `state`, `configPresent`, `configuredCount`, and `autoDetect` to see whet
 
 Run the guard's focused regression checks with `npm run test:privacy`. These tests use fictional fixtures and mocked requests; they do not need real candidate data or API keys.
 
+### Check script syntax
+
+Run `npm run lint` from the repository root for a syntax check of the repository’s `.mjs` files. It works before dependencies are installed and does not start the dashboard or make model requests. This checks JavaScript syntax; use the regression tests below to check behavior.
+
 ### Check command-line parsing
 
 Run `npm run test:cli` to check shared flag parsing and argument validation. This focused run skips the full suite; see [tests/README.md](tests/README.md) for the complete test commands.
