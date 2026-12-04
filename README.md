@@ -281,15 +281,18 @@ npm run privacy:status -- --json
 
 Review `state`, `configPresent`, `configuredCount`, and `autoDetect` to see whether the guard loaded and which checks are active. The diagnostic reports counts and categories without printing configured private values. See [docs/PRIVACY.md](docs/PRIVACY.md) for configuration and the guard's scope.
 
-Run the guard's focused regression checks with `npm run test:privacy`. These tests use fictional fixtures and mocked requests; they do not need real candidate data or API keys.
+### Developer checks
 
-### Check script syntax
+Choose a check from the repository root:
 
-Run `npm run lint` from the repository root for a syntax check of the repository’s `.mjs` files. It works before dependencies are installed and does not start the dashboard or make model requests. This checks JavaScript syntax; use the regression tests below to check behavior.
+| Command | Scope |
+|---|---|
+| `npm run lint` | Syntax-check repository `.mjs` files; works before installing dependencies. |
+| `npm run test:cli` | Focused shared flag-parsing and command-line validation regressions. |
+| `npm run test:privacy` | Focused privacy-guard regressions using fictional fixtures and mocked requests. |
+| `node test-all.mjs` | Full suite, including the dashboard build. |
 
-### Check command-line parsing
-
-Run `npm run test:cli` to check shared flag parsing and argument validation. This focused run skips the full suite; see [tests/README.md](tests/README.md) for the complete test commands.
+The focused commands do not replace the full suite. See [tests/README.md](tests/README.md) for prerequisites, filtering, and parallel-run options.
 
 ### Global install
 
